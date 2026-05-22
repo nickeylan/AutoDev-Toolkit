@@ -1,0 +1,29 @@
+# Python Artifacts
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.egg-info/
+dist/
+build/
+*.log
+*.traceback
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# IDE Config
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+*.swo
+
+# System Files
+.DS_Store
+Thumbs.db
+desktop.ini
