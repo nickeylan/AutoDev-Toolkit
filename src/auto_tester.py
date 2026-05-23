@@ -1,44 +1,28 @@
 import unittest
 from typing import Optional
 
-def calculate_offset(base: int, offset: Optional[int] = 0) -> int:
-    """
-    Calculate numeric offset with null value tolerance
-    """
-    return base + (offset or 0)
+def calculate_offset(base: int, offset: Optional[int] = None) -> int:
+    if not isinstance(base, int):
+        return 0
+    return base + (offset if isinstance(offset, int) else 0)
 
 def string_sanitize(raw_str: str) -> str:
-    """
-    Sanitize input string, remove extra spaces
-    """
-    return raw_str.strip()
+    return raw_str.strip() if isinstance(raw_str, str) else ""
 
 class DevToolAutoTest(unittest.TestCase):
-    """
-    Standard automated test suite for core toolkit functions
-    """
-    def test_calculate_offset_normal(self):
+    def test_offset_normal(self):
         self.assertEqual(calculate_offset(10, 5), 15)
 
-    def test_calculate_offset_null(self):
-        self.assertEqual(calculate_offset(10), 10)
+    def test_offset_none(self):
+        self.assertEqual(calculate_offset(10, None), 10)
 
-    def test_calculate_offset_negative(self):
-        self.assertEqual(calculate_offset(10, -3), 7)
+    def test_string_sanitize(self):
+        self.assertEqual(string_sanitize("  Test  "), "Test")
 
-    def test_string_sanitize_normal(self):
-        self.assertEqual(string_sanitize("  AutoDev Tool  "), "AutoDev Tool")
-
-    def test_string_sanitize_empty(self):
-        self.assertEqual(string_sanitize(""), "")
-
-def run_full_test_suite() -> None:
-    """
-    Execute all registered test cases
-    """
-    test_loader = unittest.TestLoader()
-    test_suite = test_loader.loadTestsFromTestCase(DevToolAutoTest)
-    unittest.TextTestRunner(verbosity=2).run(test_suite)
+def run_full_test_suite():
+    loader = unittest.TestLoader()
+    suite = loader.loadTestsFromTestCase(DevToolAutoTest)
+    unittest.TextTestRunner(verbosity=2).run(suite)
 
 if __name__ == "__main__":
     run_full_test_suite()

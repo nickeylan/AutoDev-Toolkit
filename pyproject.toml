@@ -4,17 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "autodev-toolkit"
-version = "1.1.0"
-authors = [
-  { name = "Open Source Maintainer" }
-]
+version = "1.0.1"
+authors = [{ name = "Open Source Maintainer" }]
 description = "Professional open-source dev automation toolkit for code optimization, benchmarking, linting and auto-testing"
-long_description_type = "text/markdown"
+long_description_content_type = "text/markdown"
 license = { file = "LICENSE" }
 requires-python = ">=3.8"
-dependencies = [
-  "pycodestyle>=2.10.0"
-]
+dependencies = ["pycodestyle>=2.10.0"]
 
 [project.urls]
 Repository = "https://github.com/yourname/AutoDev-Toolkit"

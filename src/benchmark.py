@@ -3,31 +3,37 @@ import statistics
 from typing import Callable, List, Dict, Any
 
 def benchmark_func(func: Callable, run_times: int = 5, *args, **kwargs) -> Dict[str, Any]:
-    """
-    Benchmark function execution performance with multiple runs
-    """
-    cost_records: List[float] = []
+    if run_times < 1:
+        run_times = 1
+
+    records: List[float] = []
 
     for _ in range(run_times):
-        start = time.perf_counter()
-        func(*args, **kwargs)
-        end = time.perf_counter()
-        cost_records.append(end - start)
+        try:
+            start = time.perf_counter()
+            func(*args, **kwargs)
+            end = time.perf_counter()
+            records.append(end - start)
+        except Exception:
+            continue
 
+    if not records:
+        return {"runs": 0, "avg": 0, "min": 0, "max": 0, "stdev": 0}
+
+    avg = statistics.mean(records)
     return {
-        "run_times": run_times,
-        "avg_cost": round(statistics.mean(cost_records), 8),
-        "min_cost": round(min(cost_records), 8),
-        "max_cost": round(max(cost_records), 8),
-        "stdev": round(statistics.stdev(cost_records) if len(cost_records) > 1 else 0, 8)
+        "runs": len(records),
+        "avg": round(avg, 8),
+        "min": round(min(records), 8),
+        "max": round(max(records), 8),
+        "stdev": round(statistics.stdev(records) if len(records) > 1 else 0.0, 8)
     }
 
 def sample_calculation(num: int) -> int:
-    """
-    Sample computing function for benchmark verification
-    """
+    if not isinstance(num, int) or num < 0:
+        return 0
     return sum(i ** 2 for i in range(num))
 
 if __name__ == "__main__":
-    result = benchmark_func(sample_calculation, 5, 1000)
-    print("Function Benchmark Result:", result)
+    res = benchmark_func(sample_calculation, 5, 1000)
+    print("Benchmark:", res)

@@ -1,36 +1,29 @@
 import re
 from typing import List, Dict
 
-ILLEGAL_CHAR_PATTERN = re.compile(r"[\u4e00-\u9fa5]")
-REQUIRE_SPACE_PATTERN = re.compile(r"([=+\-*/])")
+PATTERN_INVALID_CHARS = re.compile(r"[\u4e00-\u9fa5]")
 
 def lint_code_style(code_text: str) -> Dict[str, Any]:
-    """
-    Basic code style linting for standardized writing
-    """
-    error_items: List[str] = []
-    warning_items: List[str] = []
+    errors: List[str] = []
+    warnings: List[str] = []
 
-    if ILLEGAL_CHAR_PATTERN.search(code_text):
-        error_items.append("Contains non-English characters")
+    if not isinstance(code_text, str):
+        return {"errors": [], "warnings": [], "pass": False}
 
-    if "==" in code_text and " ==" in code_text:
-        warning_items.append("Irregular space near operator")
+    if PATTERN_INVALID_CHARS.search(code_text):
+        errors.append("NON_LATIN_CHARACTERS")
 
-    line_list = code_text.splitlines()
-    for idx, line in enumerate(line_list, 1):
-        if len(line.rstrip()) > 120:
-            warning_items.append(f"Line {idx}: Exceeds 120 character limit")
+    lines = code_text.splitlines()
+    for idx, line in enumerate(lines):
+        stripped = line.rstrip()
+        if len(stripped) > 120:
+            warnings.append(f"LINE_{idx+1}_TOO_LONG")
 
     return {
-        "error_count": len(error_items),
-        "warning_count": len(warning_items),
-        "errors": error_items,
-        "warnings": warning_items,
-        "lint_pass": len(error_items) == 0
+        "errors": errors,
+        "warnings": warnings,
+        "pass": len(errors) == 0
     }
 
 if __name__ == "__main__":
-    test_code = "def test():\n    return 1+1"
-    lint_result = lint_code_style(test_code)
-    print("Code Lint Result:", lint_result)
+    print(lint_code_style("def test():\n    return 1+1"))
