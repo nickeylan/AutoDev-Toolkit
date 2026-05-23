@@ -13,4 +13,4 @@ requires-python = ">=3.8"
 dependencies = ["pycodestyle>=2.10.0"]
 
 [project.urls]
-Repository = "https://github.com/yourname/AutoDev-Toolkit"
+Repository = "https://github.com/nickeylan/AutoDev-Toolkit"
