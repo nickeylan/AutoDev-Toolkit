@@ -1,5 +1,5 @@
 # Changelog
-## [1.0.1] - 2025-05-23
+## [1.0.1] - 2026-05-23
 ### Improved
 - Improved path safety and protected system directories
 - Added exception handling for file system operations
