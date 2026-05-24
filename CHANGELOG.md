@@ -1,4 +1,19 @@
 # Changelog
+## [1.0.2] - 2026-05-24
+### Added
+- Added safe path verification to prevent accidental system deletion
+- Added structured logging system for all modules
+- Added JSON export for benchmark results
+- Added trailing whitespace detection in linter
+- Added test coverage estimation in auto-tester
+- Improved cross-platform path safety
+
+### Improved
+- Enhanced error handling and fault tolerance
+- Unified output format across modules
+- Optimized performance for large directory scans
+- Refined code structure for better maintainability
+
 ## [1.0.1] - 2026-05-23
 ### Improved
 - Improved path safety and protected system directories

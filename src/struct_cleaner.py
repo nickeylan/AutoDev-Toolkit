@@ -1,63 +1,70 @@
 import os
 import shutil
 import stat
+import logging
 from typing import List, Dict
 
-TEMP_SUFFIX_LIST: List[str] = [".log", ".tmp", ".bak", ".pyc", ".pyd", ".pyo"]
-CACHE_DIR_LIST: List[str] = ["__pycache__", ".pytest_cache"]
-PROTECTED_PATHS: List[str] = [".git", ".github", "venv", ".venv"]
+logging.basicConfig(level=logging.INFO, format="[StructCleaner] %(message)s")
+
+TEMP_SUFFIXES: List[str] = [".log", ".tmp", ".bak", ".pyc", ".pyd", ".pyo"]
+CACHE_DIRS: List[str] = ["__pycache__", ".pytest_cache"]
+PROTECTED_PATHS: List[str] = [".git", ".github", "venv", ".venv", "root", "boot", "etc"]
+SAFE_ROOTS: List[str] = ["Users", "Projects", "Dev", "Workspace", "Code", "AutoDev-Toolkit"]
 
 def _remove_readonly(func, path, exc_info):
     os.chmod(path, stat.S_IWRITE)
     func(path)
 
+def is_safe_path(path: str) -> bool:
+    parts = os.path.abspath(path).split(os.sep)
+    return any(safe in parts for safe in SAFE_ROOTS)
+
 def clean_project_cache(root_path: str = ".") -> Dict[str, int]:
     stats = {"files_removed": 0, "dirs_removed": 0, "skipped": 0}
     root = os.path.abspath(root_path)
+
+    if not is_safe_path(root):
+        logging.warning("Path is not in safe list → abort")
+        return stats
 
     if not os.path.isdir(root):
         return stats
 
     for current_dir, dirs, files in os.walk(root):
-        if any(protected in current_dir for protected in PROTECTED_PATHS):
+        if any(pt in current_dir for pt in PROTECTED_PATHS):
             stats["skipped"] += 1
             continue
 
         for file in files:
-            if any(file.endswith(suf) for suf in TEMP_SUFFIX_LIST):
+            if any(file.endswith(suf) for suf in TEMP_SUFFIXES):
                 try:
-                    file_path = os.path.join(current_dir, file)
-                    os.remove(file_path)
+                    fp = os.path.join(current_dir, file)
+                    os.remove(fp)
                     stats["files_removed"] += 1
                 except Exception:
                     stats["skipped"] += 1
 
-        for dir_name in dirs:
-            if dir_name in CACHE_DIR_LIST:
+        for dn in dirs:
+            if dn in CACHE_DIRS:
                 try:
-                    dir_path = os.path.join(current_dir, dir_name)
-                    shutil.rmtree(dir_path, onerror=_remove_readonly)
+                    dp = os.path.join(current_dir, dn)
+                    shutil.rmtree(dp, onerror=_remove_readonly)
                     stats["dirs_removed"] += 1
                 except Exception:
                     stats["skipped"] += 1
 
+    logging.info(f"Clean done: {stats}")
     return stats
 
 def standardize_directory_layout(root_path: str = ".") -> Dict[str, int]:
     stats = {"dir_count": 0, "file_count": 0}
     root = os.path.abspath(root_path)
-
     if not os.path.isdir(root):
         return stats
-
     for _, dirs, files in os.walk(root):
         stats["dir_count"] += len(dirs)
         stats["file_count"] += len(files)
-
     return stats
 
 if __name__ == "__main__":
-    clean_result = clean_project_cache()
-    structure = standardize_directory_layout()
-    print("Cleanup:", clean_result)
-    print("Structure:", structure)
+    clean_project_cache()

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "autodev-toolkit"
-version = "1.0.1"
+version = "1.0.2"
 authors = [{ name = "Open Source Maintainer" }]
 description = "Professional open-source dev automation toolkit for code optimization, benchmarking, linting and auto-testing"
 long_description_content_type = "text/markdown"
