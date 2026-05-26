@@ -24,10 +24,11 @@ def clean_project_cache(root_path: str = ".") -> Dict[str, int]:
     root = os.path.abspath(root_path)
 
     if not is_safe_path(root):
-        logging.warning("Path is not in safe list → abort")
+        logging.warning("Operation aborted: path not in safe list")
         return stats
 
     if not os.path.isdir(root):
+        logging.warning("Target path is not a directory")
         return stats
 
     for current_dir, dirs, files in os.walk(root):
@@ -53,7 +54,7 @@ def clean_project_cache(root_path: str = ".") -> Dict[str, int]:
                 except Exception:
                     stats["skipped"] += 1
 
-    logging.info(f"Clean done: {stats}")
+    logging.info(f"Clean completed: {stats}")
     return stats
 
 def standardize_directory_layout(root_path: str = ".") -> Dict[str, int]:

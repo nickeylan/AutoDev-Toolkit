@@ -16,7 +16,8 @@ def benchmark_func(func: Callable, run_times: int = 5, export: bool = False, *ar
             func(*args, **kwargs)
             e = time.perf_counter()
             records.append(e - s)
-        except Exception:
+        except Exception as e:
+            logging.warning(f"Run failed: {str(e)}")
             continue
     if not records:
         return {"runs":0,"avg":0,"min":0,"max":0,"stdev":0}
@@ -28,10 +29,13 @@ def benchmark_func(func: Callable, run_times: int = 5, export: bool = False, *ar
         "stdev": round(statistics.stdev(records) if len(records)>1 else 0.0,8)
     }
     if export:
-        with open("benchmark_result.json","w",encoding="utf-8") as f:
-            json.dump(res,f,indent=2)
-        logging.info("Result exported to benchmark_result.json")
-    logging.info(f"Benchmark done: {res}")
+        try:
+            with open("benchmark_result.json","w",encoding="utf-8") as f:
+                json.dump(res,f,indent=2)
+            logging.info("Result exported to benchmark_result.json")
+        except Exception as e:
+            logging.error(f"Export failed: {str(e)}")
+    logging.info(f"Benchmark finished: {res}")
     return res
 
 def sample_calculation(num: int) -> int:

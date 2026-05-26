@@ -18,8 +18,12 @@ class DevToolAutoTest(unittest.TestCase):
         self.assertEqual(calculate_offset(10,5),15)
     def test_offset_none(self):
         self.assertEqual(calculate_offset(10,None),10)
+    def test_offset_invalid(self):
+        self.assertEqual(calculate_offset("abc",5),0)
     def test_string_sanitize(self):
         self.assertEqual(string_sanitize("  Test  "),"Test")
+    def test_string_empty(self):
+        self.assertEqual(string_sanitize(""),"")
 
 def run_full_test_suite():
     start = time.time()
@@ -29,7 +33,7 @@ def run_full_test_suite():
     result = runner.run(suite)
     duration = round(time.time() - start, 3)
     coverage = round((result.testsRun - len(result.failures)) / result.testsRun * 100, 2) if result.testsRun > 0 else 0
-    logging.info(f"Test done: run={result.testsRun}, fail={len(result.failures)}, time={duration}s, coverage={coverage}%")
+    logging.info(f"Test suite finished: run={result.testsRun}, fail={len(result.failures)}, time={duration}s, coverage={coverage}%")
 
 if __name__ == "__main__":
     run_full_test_suite()

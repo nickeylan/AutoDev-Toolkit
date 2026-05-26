@@ -21,8 +21,8 @@ def lint_code_style(code_text: str) -> Dict[str, Any]:
         if TRAILING_SPACE.search(line):
             warnings.append(f"LINE_{idx+1}_TRAILING_SPACE")
     result = {"errors":errors,"warnings":warnings,"pass":len(errors)==0}
-    logging.info(f"Lint complete: errors={len(errors)}, warnings={len(warnings)}")
+    logging.info(f"Lint completed: errors={len(errors)}, warnings={len(warnings)}")
     return result
 
 if __name__ == "__main__":
-    lint_code_style("def test():   \n    return 1+1")
+    lint_code_style("def test():\n    return 1+1")

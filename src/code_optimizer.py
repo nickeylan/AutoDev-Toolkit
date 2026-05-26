@@ -14,7 +14,7 @@ def filter_valid_data(data_list: List[Any]) -> List[Any]:
             continue
         cleaned.append(item)
     cost = round(time.perf_counter() - start, 6)
-    logging.info(f"Filtered: input={len(data_list)}, output={len(cleaned)}, time={cost}s")
+    logging.info(f"Filter finished: input={len(data_list)}, output={len(cleaned)}, time={cost}s")
     return cleaned
 
 def analyze_code_complexity(code_content: str) -> Dict[str, Any]:
@@ -36,11 +36,12 @@ def analyze_code_complexity(code_content: str) -> Dict[str, Any]:
 
 def batch_optimize_iteration(origin_list: List[int]) -> List[int]:
     if not isinstance(origin_list, list):
+        logging.warning("Input must be a list")
         return []
     start = time.perf_counter()
     optimized = sorted(list(set(origin_list)))
     cost = round(time.perf_counter() - start, 6)
-    logging.info(f"Optimized: orig={len(origin_list)}, unique={len(optimized)}, time={cost}s")
+    logging.info(f"Optimization finished: orig={len(origin_list)}, unique={len(optimized)}, time={cost}s")
     return optimized
 
 if __name__ == "__main__":

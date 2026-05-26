@@ -1,4 +1,16 @@
 # Changelog
+## [1.0.3] - 2026-05-26
+### Improved
+- Enhanced logging with warning and error levels
+- Added boundary test cases for auto-tester
+- Improved exception handling for file operations
+- Optimized directory traversal stability
+- Strengthened input validation and error logging
+
+### Fixed
+- Minor edge case issues in benchmark export
+- Invalid input handling in optimizer module
+
 ## [1.0.2] - 2026-05-24
 ### Added
 - Added safe path verification to prevent accidental system deletion
