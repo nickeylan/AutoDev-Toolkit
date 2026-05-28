@@ -24,6 +24,8 @@ class DevToolAutoTest(unittest.TestCase):
         self.assertEqual(string_sanitize("  Test  "),"Test")
     def test_string_empty(self):
         self.assertEqual(string_sanitize(""),"")
+    def test_string_blank(self):
+        self.assertEqual(string_sanitize("    "),"")
 
 def run_full_test_suite():
     start = time.time()

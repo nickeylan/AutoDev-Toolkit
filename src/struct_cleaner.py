@@ -1,13 +1,14 @@
 import os
 import shutil
 import stat
+import json
 import logging
 from typing import List, Dict
 
 logging.basicConfig(level=logging.INFO, format="[StructCleaner] %(message)s")
 
 TEMP_SUFFIXES: List[str] = [".log", ".tmp", ".bak", ".pyc", ".pyd", ".pyo"]
-CACHE_DIRS: List[str] = ["__pycache__", ".pytest_cache"]
+CACHE_DIRS: List[str] = ["__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"]
 PROTECTED_PATHS: List[str] = [".git", ".github", "venv", ".venv", "root", "boot", "etc"]
 SAFE_ROOTS: List[str] = ["Users", "Projects", "Dev", "Workspace", "Code", "AutoDev-Toolkit"]
 
@@ -24,7 +25,7 @@ def clean_project_cache(root_path: str = ".") -> Dict[str, int]:
     root = os.path.abspath(root_path)
 
     if not is_safe_path(root):
-        logging.warning("Operation aborted: path not in safe list")
+        logging.warning("Aborted: path not in safe list")
         return stats
 
     if not os.path.isdir(root):
@@ -55,6 +56,13 @@ def clean_project_cache(root_path: str = ".") -> Dict[str, int]:
                     stats["skipped"] += 1
 
     logging.info(f"Clean completed: {stats}")
+
+    try:
+        with open("runtime.json", "w", encoding="utf-8") as f:
+            json.dump({"last_clean": stats, "version": "1.0.4"}, f, indent=2)
+    except:
+        pass
+
     return stats
 
 def standardize_directory_layout(root_path: str = ".") -> Dict[str, int]:

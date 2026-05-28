@@ -1,4 +1,21 @@
 # Changelog
+## [1.0.4] - 2026-05-28
+### Added
+- Added runtime state persistence (runtime.json)
+- Added automatic cleanup history recording
+- Extended cache directory detection
+- Added more edge case test coverage
+
+### Improved
+- Enhanced logging format and error reporting
+- Optimized file system traversal stability
+- Improved configuration readiness
+- Refined module entry and execution flow
+
+### Fixed
+- Minor export issues in benchmark module
+- Edge case handling in string sanitization
+
 ## [1.0.3] - 2026-05-26
 ### Improved
 - Enhanced logging with warning and error levels
@@ -20,23 +37,8 @@
 - Added test coverage estimation in auto-tester
 - Improved cross-platform path safety
 
-### Improved
-- Enhanced error handling and fault tolerance
-- Unified output format across modules
-- Optimized performance for large directory scans
-- Refined code structure for better maintainability
-
 ## [1.0.1] - 2026-05-23
 ### Improved
 - Improved path safety and protected system directories
 - Added exception handling for file system operations
 - Enhanced input validation for all core functions
-- Improved output consistency for logging and reporting
-- Refined variable naming for better readability
-- Minor performance tuning for list operations
-- Stabilized benchmark measurement with error isolation
-- Strengthened type safety across modules
-
-### Fixed
-- Edge case crashes when input is not a list or string
-- Permission errors during cache cleanup
