@@ -20,12 +20,14 @@ def filter_valid_data(data_list: List[Any]) -> List[Any]:
 def analyze_code_complexity(code_content: str) -> Dict[str, Any]:
     if not isinstance(code_content, str):
         return {"total_lines":0,"blank_lines":0,"comment_lines":0,"ratio":0.0,"status":"NO_DATA"}
+
     lines = code_content.splitlines()
     total = len(lines)
     blanks = sum(1 for line in lines if line.strip() == "")
     comments = sum(1 for line in lines if line.strip().startswith("#"))
     ratio = round(blanks / total, 4) if total > 0 else 0.0
     status = "PASS" if ratio < 0.3 else "REVIEW"
+
     return {
         "total_lines": total,
         "blank_lines": blanks,
@@ -38,6 +40,7 @@ def batch_optimize_iteration(origin_list: List[int]) -> List[int]:
     if not isinstance(origin_list, list):
         logging.warning("Input must be a list")
         return []
+
     start = time.perf_counter()
     optimized = sorted(list(set(origin_list)))
     cost = round(time.perf_counter() - start, 6)

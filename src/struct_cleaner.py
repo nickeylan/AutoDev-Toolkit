@@ -25,7 +25,7 @@ def clean_project_cache(root_path: str = ".") -> Dict[str, int]:
     root = os.path.abspath(root_path)
 
     if not is_safe_path(root):
-        logging.warning("Aborted: path not in safe list")
+        logging.warning("Operation aborted: path not in safe list")
         return stats
 
     if not os.path.isdir(root):
@@ -59,9 +59,9 @@ def clean_project_cache(root_path: str = ".") -> Dict[str, int]:
 
     try:
         with open("runtime.json", "w", encoding="utf-8") as f:
-            json.dump({"last_clean": stats, "version": "1.0.4"}, f, indent=2)
-    except:
-        pass
+            json.dump({"last_clean": stats, "version": "1.0.5"}, f, indent=2)
+    except Exception:
+        logging.warning("Failed to save runtime data")
 
     return stats
 

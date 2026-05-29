@@ -5,7 +5,7 @@ from src.struct_cleaner import clean_project_cache
 from src.auto_tester import run_full_test_suite
 
 logging.basicConfig(level=logging.INFO, format="[AutoDev-Toolkit] %(message)s")
-logging.info("AutoDev-Toolkit v1.0.4 starting...")
+logging.info("AutoDev-Toolkit v1.0.5 starting...")
 
 def main():
     logging.info("Running full toolkit check...")

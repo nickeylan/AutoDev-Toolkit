@@ -20,6 +20,8 @@ class DevToolAutoTest(unittest.TestCase):
         self.assertEqual(calculate_offset(10,None),10)
     def test_offset_invalid(self):
         self.assertEqual(calculate_offset("abc",5),0)
+    def test_offset_negative(self):
+        self.assertEqual(calculate_offset(10,-3),7)
     def test_string_sanitize(self):
         self.assertEqual(string_sanitize("  Test  "),"Test")
     def test_string_empty(self):
