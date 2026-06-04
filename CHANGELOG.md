@@ -1,4 +1,17 @@
 # Changelog
+## [1.0.6] - 2026-06-03
+### Added
+- Optional OpenAI ecosystem plugin (extra dependency, non-mandatory)
+  1. Lint error auto-fix via OpenAI LLM
+  2. OpenAI prompt specification checker
+  3. OpenAI project exclusive cache and log cleaner
+- Add runnable example for OpenAI plugin usage
+- Add .env template for OpenAI API configuration
+### Improved
+- Enhanced plugin expansion compatibility
+- Minor comment polish across core modules
+- Updated version metadata
+
 ## [1.0.5] - 2026-05-29
 ### Improved
 - Unified logging format across all modules
